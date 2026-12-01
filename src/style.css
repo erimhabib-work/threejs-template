@@ -1,0 +1,57 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0d12;
+  color: #ffffff;
+  font-family: system-ui, sans-serif;
+}
+
+#scene {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Frame-time readout, toggled with P */
+#hud {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  padding: 6px 10px;
+  font: 12px/1.4 ui-monospace, monospace;
+  background: rgba(0, 0, 0, 0.6);
+  white-space: pre;
+}
+
+/* Small beat numeral, bottom right, so the presenter knows where they are */
+#numeral {
+  position: fixed;
+  right: 24px;
+  bottom: 16px;
+  font: 600 13px/1 system-ui, sans-serif;
+  opacity: 0.5;
+}
+
+#fallback {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 48px;
+  text-align: center;
+}
+
+body.hide-cursor,
+body.capture {
+  cursor: none;
+}
+body.capture #numeral,
+body.capture #hud {
+  display: none;
+}
+
+[hidden] {
+  display: none !important;
+}

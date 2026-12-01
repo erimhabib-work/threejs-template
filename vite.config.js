@@ -9,7 +9,7 @@ export default defineConfig({
   assetsInclude: ['**/*.glb', '**/*.gltf', '**/*.hdr', '**/*.ktx2'],
   plugins: [viteSingleFile({ removeViteModuleLoader: true })],
   build: {
-    // false: a fallback build kept beside the new one (dist/v1.html) survives every build
+    // false: other files you keep in dist/ survive a build
     emptyOutDir: false,
     assetsInlineLimit: 100_000_000,
     chunkSizeWarningLimit: 100_000,

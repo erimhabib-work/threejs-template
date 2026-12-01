@@ -1,4 +1,4 @@
-// npm run doctor: confirms this machine can build and check a three.js piece. Fixes nothing.
+// npm run doctor: confirms this machine can build and render a three.js scene. Fixes nothing.
 // REQUIRED failures exit 1. OPTIONAL ones only limit some skills or tools.
 import { existsSync, readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';

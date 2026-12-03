@@ -1,5 +1,7 @@
 // Starter scene: replace freely.
 import * as THREE from 'three';
+import { SHOTS } from './shots.js';
+import { registerCook, isCookFrozen } from './cook-harness.js';
 
 const canvas = document.getElementById('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -41,7 +43,16 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-renderer.setAnimationLoop((time) => {
-  sphere.position.y = 0.6 + Math.sin(time / 600) * 0.05;
+// All motion is a function of t (seconds), so any moment can be rendered exactly.
+function renderFrame(t) {
+  sphere.position.y = 0.6 + Math.sin(t / 0.6) * 0.05;
   renderer.render(scene, camera);
+}
+
+renderer.setAnimationLoop((time) => {
+  if (isCookFrozen()) return;
+  renderFrame(time / 1000);
 });
+
+// Lets scripts/cook-stills.mjs render each shot in SHOTS repeatably (docs/cook.md).
+registerCook({ renderer, camera, shots: SHOTS, renderFrame });

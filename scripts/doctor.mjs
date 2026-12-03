@@ -35,7 +35,7 @@ if (chrome && existsSync('node_modules/playwright-core')) {
 }
 add('REQUIRED', 'Headless WebGL2', !!webgl, webgl ?? 'Chrome could not create a WebGL2 context');
 
-const skills = ['threejs-skill-router', 'threejs-visual-validation', 'design-council', 'antialgorithm', 'dev-browser'];
+const skills = ['threejs-skill-router', 'threejs-visual-validation', 'cook', 'design-council', 'antialgorithm', 'dev-browser'];
 for (const s of skills) add('REQUIRED', `Skill ${s}`, existsSync(`.claude/skills/${s}/SKILL.md`), `.claude/skills/${s}`);
 
 add('OPTIONAL', 'dev-browser CLI', !!run('dev-browser --version'), 'npm install -g dev-browser (used by scripts/visual-check.js)');
@@ -43,6 +43,7 @@ const py = run('python3 --version') ?? run('python --version') ?? run('py --vers
 add('OPTIONAL', 'Python 3', !!py, py ?? 'needed by antialgorithm scripts and threejs-visual-validation measure.py');
 const pil = run('python3 -c "import PIL, numpy; print(PIL.__version__)"') ?? run('python -c "import PIL, numpy; print(PIL.__version__)"');
 add('OPTIONAL', 'Pillow and numpy', !!pil, pil ?? 'pip install --user pillow numpy');
+add('OPTIONAL', 'ffmpeg', !!run('ffmpeg -version'), 'needed by cook: side-by-side images, video frames and encoding');
 add('OPTIONAL', 'npm registry reachable', !!run('npm view three version'), 'network access to registry.npmjs.org');
 add('OPTIONAL', 'Git remote', !!run('git remote get-url origin'), 'push target for the build');
 
